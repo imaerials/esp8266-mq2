@@ -1,0 +1,13 @@
+# PlatformIO
+.pio/
+
+# VS Code: archivos generados con rutas locales
+.vscode/*
+!.vscode/extensions.json
+
+# Copias de la flash: pueden contener claves de WiFi
+backup/
+*.bin
+
+# Temporales
+*.log

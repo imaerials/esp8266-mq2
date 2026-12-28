@@ -56,12 +56,12 @@ pio device monitor     # ver las lecturas
 
 ## Configurar el WiFi
 
-1. Con el celular, conectate a la red `Detector-Gas`, clave `detectorgas`.
+1. Con el celular, conectate a la red `gas-sensor-XXXX`, clave `detectorgas`. `XXXX` son los últimos 4 dígitos de la MAC de la placa.
 2. Si no se abre sola la página, entrá a `http://192.168.4.1`.
 3. Elegí tu red (el ESP8266 solo usa 2,4 GHz) y poné la clave.
 4. Abrí `http://detector-gas.local` o la IP que aparece en el monitor serie.
 
-Si la red guardada no está disponible, la placa alterna entre reintentar y abrir `Detector-Gas`. El detector sigue midiendo sin WiFi, aunque puede pausarse unos segundos mientras intenta conectarse.
+Si la red guardada no está disponible, la placa alterna entre reintentar y abrir la red `gas-sensor-XXXX`. El detector sigue midiendo sin WiFi, aunque puede pausarse unos segundos mientras intenta conectarse.
 
 La página no pide clave: cualquiera conectado a tu red puede verla y usar sus botones.
 

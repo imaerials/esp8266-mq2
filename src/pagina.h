@@ -59,6 +59,6 @@ async function enviar(ruta){
 }
 $('cal').onclick=()=>confirm('¿El aire está limpio y el sensor lleva al menos 24 horas encendido?')&&enviar('/calibrar');
 $('max').onclick=()=>enviar('/reiniciar-maximo');
-$('wifi').onclick=()=>confirm('Se va a abrir la red Detector-Gas durante 3 minutos. ¿Seguimos?')&&enviar('/wifi');
+$('wifi').onclick=()=>confirm('Se va a abrir la red de configuración gas-sensor durante 3 minutos. ¿Seguimos?')&&enviar('/wifi');
 leer();
 </script></body></html>)HTML";

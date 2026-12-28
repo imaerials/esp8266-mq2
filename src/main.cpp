@@ -19,7 +19,7 @@
 //   2.0    = dos resistencias de 10k
 const float FACTOR_DIVISOR = 1.0;
 
-const char RED_CONFIG[] = "Detector-Gas";
+char redConfig[16];  // gas-sensor-XXXX, con los ultimos 4 digitos de la MAC
 const char CLAVE_CONFIG[] = "detectorgas";
 
 const uint32_t PRECALENTAMIENTO_MIN_MS = 5 * 60000UL;
@@ -249,7 +249,8 @@ void configurarServidor() {
   server.on("/wifi", HTTP_POST, [] {
     if (!pedidoValido()) return;
     abrirPortal = true;
-    server.send(200, "text/plain", "Conectate a la red Detector-Gas y abri 192.168.4.1");
+    server.send(200, "text/plain",
+                String("Conectate a la red ") + redConfig + " y abri 192.168.4.1");
   });
 }
 
@@ -260,8 +261,8 @@ void iniciarPortal() {
     MDNS.end();
     servidorActivo = false;
   }
-  wm.startConfigPortal(RED_CONFIG, CLAVE_CONFIG);
-  Serial.printf("WiFi: configurar en la red %s, http://192.168.4.1\n", RED_CONFIG);
+  wm.startConfigPortal(redConfig, CLAVE_CONFIG);
+  Serial.printf("WiFi: configurar en la red %s, http://192.168.4.1\n", redConfig);
 }
 
 void atenderWifi() {
@@ -315,6 +316,10 @@ void setup() {
   cambiarEstado(Estado::PRECALENTANDO);
 
   WiFi.mode(WIFI_STA);
+  uint8_t mac[6];
+  WiFi.macAddress(mac);
+  snprintf(redConfig, sizeof(redConfig), "gas-sensor-%02X%02X", mac[4], mac[5]);
+  Serial.printf("Red de configuracion: %s\n", redConfig);
   WiFi.setAutoReconnect(true);
   wm.setDebugOutput(false);
   wm.setConfigPortalBlocking(false);
@@ -322,8 +327,8 @@ void setup() {
   wm.setAPClientCheck(true);  // no cierra el portal con alguien conectado
   wm.setConnectTimeout(10);
   configurarServidor();
-  if (!wm.autoConnect(RED_CONFIG, CLAVE_CONFIG))
-    Serial.printf("WiFi: configurar en la red %s, http://192.168.4.1\n", RED_CONFIG);
+  if (!wm.autoConnect(redConfig, CLAVE_CONFIG))
+    Serial.printf("WiFi: configurar en la red %s, http://192.168.4.1\n", redConfig);
   sinWifiDesde = millis();
 }
 
